@@ -42,7 +42,7 @@ JobFinder/
 │   ├── app.js                # Express app: CORS, cookies, file upload, routers
 │   ├── server.js             # Entry point; listens on process.env.PORT
 │   ├── config/
-│   │   └── config.env        # Environment variables (see below)
+│   │   └── config.env.example  # Template for config.env (copy it; see below)
 │   ├── controllers/          # userController, jobController, applicationsController
 │   ├── database/
 │   │   └── dbConnection.js   # Mongoose connection (DB_URL, dbName "Job_Portal")
@@ -114,13 +114,19 @@ npm install
 
 ### 3. Configure the backend
 
-Edit `backend/config/config.env` and set:
+Copy the example file and fill in your own values:
+
+```bash
+cp backend/config/config.env.example backend/config/config.env
+```
+
+`config.env` is git-ignored, so your credentials never get committed. You need:
 
 ```env
 PORT=4000
 DB_URL=<your MongoDB connection string>
 FRONTEND_URL=http://localhost:5173
-JWT_SECRET_KEY=<a secret string>
+JWT_SECRET_KEY=<a long random string, e.g. from: openssl rand -hex 32>
 JWT_EXPIRE=<e.g. 7d>
 COOKIE_EXPIRE=<days, e.g. 7>
 ```
